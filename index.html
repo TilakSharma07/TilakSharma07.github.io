@@ -76,6 +76,7 @@ code{background:#f2f5f7;padding:1px 5px;border-radius:3px;font-size:13.5px}
 <a href="https://github.com/TilakSharma07">GitHub</a>
 <a href="https://www.linkedin.com/in/tilak-sharma-b059291a7">LinkedIn</a>
 <a href="mailto:tilaksharma273@gmail.com">Email</a>
+<a href="https://orcid.org/0009-0002-8764-904X">ORCID</a>
 <a href="Tilak_Sharma_Resume.pdf">CV (PDF)</a>
 <a href="https://github.com/TilakSharma07/inha-tb/blob/main/docs/METHODS.md">Methods write-up</a>
 </p>
@@ -83,6 +84,39 @@ code{background:#f2f5f7;padding:1px 5px;border-radius:3px;font-size:13.5px}
 <p class="lede">I try to break a result before I report it. Every project below states its
 controls first — what the negative control was, where the leakage could hide, what the number
 looks like once you close that door. Usually the honest number is lower, and that is the point.</p>
+
+<h2>Publications &amp; software</h2>
+
+<div class="proj">
+<h3><a href="https://doi.org/10.20944/preprints202611.3128.v1">The interpreter is part of the model: CPython version changes move gradient-boosted QSAR metrics further than a library upgrade does</a></h3>
+<p class="q">Sharma, T. (2026). <em>Preprints</em> 2026, 202611.3128. doi:10.20944/preprints202611.3128.v1</p>
+<p>One QSAR pipeline re-run across three software environments with the input data, feature
+matrix and train/test splits held bitwise identical. Random forest and logistic regression
+reproduce every metric exactly; gradient-boosted trees do not, moving Matthews correlation by
+0.047. The drift is not monotonic in version distance &mdash; moving CPython alone moves the metric
+further than moving CPython and the libraries together, because the two effects partly cancel &mdash;
+and it is not generic numerical sensitivity: perturbing 1,678 cells of the same matrix by up to
+4.6&times;10<sup>-13</sup> reproduces every metric to six decimals. An environment file that pins
+libraries but not the interpreter does not pin the number.</p>
+<p class="tags"><span>preprint</span><span>reproducibility</span><span>QSAR</span><span>gradient boosting</span></p>
+</div>
+
+<div class="proj" id="leakaudit">
+<h3><a href="https://github.com/TilakSharma07/leakaudit">leakaudit</a> <span style="color:var(--mid)">&#183; software, doi:10.5281/zenodo.24609917</span></h3>
+<p class="q">A static analyser for the data leakage that inflates a reported score before anyone runs the model.</p>
+<p>Dependency-free; reads Python source and Jupyter notebooks and reports twelve classes of leakage
+and reproducibility defect &mdash; a scaler fitted before the split, feature selection outside the fold,
+resampling over the whole table, a random split across rows sharing a patient, held-out data passed
+as <code>eval_set</code>, notebook cells run out of order, unpinned dependencies. It reads code, never
+data, and scans scikit-learn'671 source files in 0.1&nbsp;s. Severity grades come from measurement
+rather than convention: each rule is graded by how far that specific defect actually moved AUC in a
+companion three-cohort study, which is why fitting a scaler before the split is graded medium
+(+0.004 AUC, p&nbsp;=&nbsp;0.35) and selecting features on all data is graded high (+0.093, p&nbsp;&lt;&nbsp;1e-6).</p>
+<p class="tags"><span>Python</span><span>AST</span><span>static analysis</span><span>pip install leakaudit</span><span>20 tests, CI 3.9&ndash;3.13</span></p>
+</div>
+
+<p class="q" style="margin-bottom:0">Archived with citable DOIs on Zenodo: inha-tb, protein-domain-burden,
+rnaseq-de-GSE60450, nf-fastq-qc, scRNAseq-PBMC-Analysis.</p>
 
 <h2>Selected work</h2>
 
